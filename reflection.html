@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prelim Reflection - ASP.NET Core Web API</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+        :root {
+            --teal: #1abc9c;
+            --teal-dark: #16a085;
+            --yellow: #f1c40f;
+            --yellow-dark: #d4ac0d;
+            --coral: #e74c3c;
+            --coral-dark: #c0392b;
+            --dark: #2c3e50;
+            --darker: #1a252f;
+            --text-dark: #34495e;
+            --text-light: #7f8c8d;
+            --white: #ffffff;
+            --light-bg: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: var(--white);
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 60px;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--coral);
+        }
+
+        .btn-donate {
+            background: var(--teal);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-donate:hover {
+            background: var(--teal-dark);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+                        url('https://images.unsplash.com/photo-1595644101020-4d83b3d355f7?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: var(--yellow);
+            line-height: 1.2;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .btn-readmore {
+            display: inline-block;
+            background: transparent;
+            color: var(--yellow);
+            padding: 12px 35px;
+            border: 2px solid var(--yellow);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-readmore:hover {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        /* Info Boxes */
+        .info-boxes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .info-box {
+            padding: 35px 30px;
+            text-align: center;
+        }
+
+        .info-box:nth-child(1) {
+            background: var(--teal);
+        }
+
+        .info-box:nth-child(2) {
+            background: var(--yellow);
+        }
+
+        .info-box:nth-child(3) {
+            background: var(--coral);
+        }
+
+        .info-box h3 {
+            color: white;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .info-box h3 span {
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .info-box p {
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .info-box:nth-child(2) h3,
+        .info-box:nth-child(2) p {
+            color: var(--dark);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 70px 40px;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 60px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--teal);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .intro-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 25px;
+        }
+
+        .intro-section p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 2;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 35px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--teal);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .section-card:nth-child(even) {
+            border-left-color: var(--yellow);
+        }
+
+        .section-card:nth-child(3n) {
+            border-left-color: var(--coral);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .section-number {
+            width: 50px;
+            height: 50px;
+            background: var(--teal);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .section-card:nth-child(even) .section-number {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        .section-card:nth-child(3n) .section-number {
+            background: var(--coral);
+        }
+
+        .section-header h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .section-card p {
+            color: var(--text-light);
+            margin-bottom: 18px;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        /* Key Learnings Box */
+        .key-box {
+            background: linear-gradient(135deg, #e8f8f5 0%, #d1f2eb 100%);
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border: 1px solid rgba(26, 188, 156, 0.2);
+        }
+
+        .key-box h4 {
+            color: var(--teal-dark);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .key-box h4::before {
+            content: '📚';
+        }
+
+        .key-box ul {
+            list-style: none;
+            margin-left: 10px;
+        }
+
+        .key-box li {
+            color: var(--teal-dark);
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .key-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-weight: 700;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #fef9e7 0%, #fcf3cf 100%);
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border-left: 4px solid var(--yellow);
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 2rem;
+        }
+
+        .highlight-box p {
+            font-style: italic;
+            color: #7d6608;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* Challenges Box */
+        .challenges-box {
+            background: linear-gradient(135deg, #fdedec 0%, #fadbd8 100%);
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--coral);
+        }
+
+        .challenges-box h4 {
+            color: var(--coral-dark);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .challenges-box h4::before {
+            content: '⚡';
+        }
+
+        .challenges-box p {
+            color: #922b21;
+            margin-bottom: 12px;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 50px 0;
+            gap: 20px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ddd, transparent);
+        }
+
+        .divider-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Conclusion Section */
+        .conclusion-section {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            padding: 60px 50px;
+            border-radius: 20px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--teal), var(--yellow), var(--coral));
+        }
+
+        .conclusion-section .section-header h3 {
+            color: var(--yellow);
+        }
+
+        .conclusion-section .section-number {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        .conclusion-section p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.05rem;
+        }
+
+        .quote-box {
+            background: rgba(255,255,255,0.1);
+            padding: 30px 35px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 4px solid var(--yellow);
+            backdrop-filter: blur(10px);
+        }
+
+        .quote-box p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--yellow);
+            text-align: center;
+            font-style: italic;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 50px 40px;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .footer-avatar {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: 700;
+            border: 4px solid var(--yellow);
+        }
+
+        footer .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: white;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        footer .course {
+            color: rgba(255,255,255,0.7);
+            font-size: 1rem;
+        }
+
+        footer .date {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                height: auto;
+                padding: 80px 25px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .info-boxes {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content {
+                padding: 40px 20px;
+            }
+
+            .section-card {
+                padding: 30px 25px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .conclusion-section {
+                padding: 40px 25px;
+            }
+
+            .quote-box p {
+                font-size: 1.1rem;
+            }
+
+            footer .date {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">📘</div>
+            Status 200
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#topics">Topics</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+            <li><a href="#" class="btn-donate">BSIT 3rd Year</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Small steps in learning together make a better developer</h1>
+            <p>A personal reflection on of finding the beauty in backend logic through IT ELECTIVE 3 and the power of shared learning.</p>
+            <a href="#intro" class="btn-readmore">Read More</a>
+        </div>
+    </section>
+
+    <!-- Info Boxes -->
+    <div class="info-boxes">
+        <div class="info-box">
+            <h3>Topics <span>Covered</span></h3>
+            <p>SQL, EF Core, CRUD, HTTP & More</p>
+        </div>
+        <div class="info-box">
+            <h3>Subject: <span>ASP.NET Core</span></h3>
+            <p>Web API Development</p>
+        </div>
+        <div class="info-box">
+            <h3>Period: <span>Prelim</span></h3>
+            <p>February 2026</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Intro Section -->
+        <section class="intro-section" id="intro">
+            <span class="section-badge">Personal Reflection</span>
+            <h2>A Journey Through Backend Development</h2>
+            <p>
+Looking back at our Prelims in IT Elective 3, I’m honestly surprised by how much my view on web development has changed. I used to see only what’s on the surface, but diving into ASP.NET Core Web API made me appreciate the logic and beauty of the backend. This is a look into my journey—the lessons I’ve learned and the challenges that helped me grow and still learning.</p>
+        </section>
+
+        <!-- Topic Sections -->
+        <div id="topics">
+            <article class="section-card">
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    <h3>Foundation: SQL and SQLite</h3>
+                </div>
+                <p>
+Since I already had a background in SQL and SQLite, I took this as an opportunity to dive deeper. It wasn’t just about the basic commands anymore;it was about seeing how these queries actually drive real-life projects. Even with what I know, I'm still learning to appreciate SQL as a powerful tool that moves from simple data storage to understanding the complex logic that real applications need.</p>
+                <p>
+Revisiting SELECT, INSERT, UPDATE, and DELETE felt different this time. Since I already had the basics down, the focus shifted to how these commands act as the actual conversation between my code and the data. I realized that even with prior knowledge, mastering these is non-negotiable without a solid grip on SQL, building a real, functional application is impossible. It’s about seeing the logic in the relationships and tables, and realizing there’s always more to learn when you’re building for the real world.</p>
+                <div class="key-box">
+                    <h4>Key Concepts I Re-explored</h4>
+                    <ul>
+                        <li>Normalization: Organizing the tables right away</li>
+                        <li>Keys & Relationships: How data stays linked and secure.</li>
+                        <li>JOIN Operations: Bringing related data together for the app.</li>
+                        <li>SQLite: My go-to database for building and testing.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="section-card">
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    <h3>Entity Framework Core: The Bridge</h3>
+                </div>
+                <p>
+					Transitioning from raw SQL to Entity Framework Core (EF Core) added a new layer of challenge to the subject. Even though I’ve encountered SQL before, I still find writing queries a bit confusing at times, so adding an ORM into the mix was another hurdle to clear. I’m starting to understand how it helps bridge C# and the database to make work faster, but I’m still in the middle of figuring it all out. It’s not easy, but I’m learning to take it one step at a time.</p>
+                <p>
+					Learning how to map classes to tables using Models and managing the database through DbContext was a big help. It started to make the whole process feel more organized, even if it was a bit overwhelming at first. Seeing how the C# code actually talks to the database tables makes the backend feel a little less intimidating. It’s a lot to take in, but I’m slowly seeing how all these parts work together as I keep practicing.</p>
+                <div class="highlight-box">
+                    <p>
+					EF Core gave me a better look at how modern apps connect to databases. It bridges my C# code with the tables I'm working on, making things a bit more manageable. I’m still figuring out how it all works, but I’m learning to appreciate the process one step at a time.</p>
+                </div>
+            </article>
+
+            <article class="section-card">
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    <h3>Models, DbContext, and Controllers</h3>
+                </div>
+                <p>
+					Learning about Controllers was when everything started to click. I realized they act like the 'middleman' that handles requests from the user and sends back the right response. It was my first real look at how the whole API structure actually works together. I’m still practicing how to set them up properly, but it’s exciting to finally see some results.
+				</p>
+                <p>
+					I learned that Models define our data structure, while the DbContext acts as the gateway to our database. The Controllers then tie everything together by handling requests and making sure the right response is sent back. This 'division of labor' between the parts became clearer to me as we worked on our projects—it's a lot to manage, but I'm starting to see how each piece has its own important role.</p>
+            </article>
+
+            <article class="section-card">
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    <h3>CRUD Operations and HTTP Fundamentals</h3>
+                </div>
+                <p>
+					This is where I finally saw theory meet practice. I learned that CRUD—Create, Read, Update, and Delete—is the foundation of almost every app. It was interesting to see how each action has its own 'partner' in HTTP verbs, like using POST to create or GET to read data. It’s a lot to remember, but seeing it work in an actual project made the concepts much easier to grasp.</p>
+                <p>
+                    Alongside these verbs, I learned the importance of HTTP status codes in communicating the outcome of requests. Returning a 200 OK for success, 201 Created for new resources, 404 Not Found for missing data, 400 Bad Request for invalid input, and 500 Internal Server Error for unexpected failures became second nature as the weeks went by. Understanding these conventions helped me design APIs that are intuitive and follow industry standards.
+                </p>
+                <div class="key-box">
+                    <h4>HTTP Status Codes I Now Understand</h4>
+                    <ul>
+                        <li>2xx Success — Request succeeded</li>
+                        <li>4xx Client Errors — Problem with the request</li>
+                        <li>5xx Server Errors — Problem on the server side</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="section-card">
+                <div class="section-header">
+                    <div class="section-number">5</div>
+                    <h3>Database Management: EnsureCreated vs Migrations</h3>
+                </div>
+                <p>
+					One thing that really confused me at first was the difference between EnsureCreated and Migrations. I learned that EnsureCreated is a quick way to set up a database, but it doesn't track any changes I make later on. If I change my models, I’d have to delete the whole database and start over, which means losing all my data. It’s a bit of a headache, but it helped me realize why proper tracking is so important.</p>
+                <p>
+					On the other hand, Migrations felt like a 'version control' for my database. Instead of deleting everything, it lets me update the database step-by-step while keeping my data safe. It taught me that while EnsureCreated is okay for quick tests, Migrations are what we really need for long-term projects. It made me realize that thinking ahead is just as important as writing the code itself.                
+				</p>
+            </article>
+
+            <article class="section-card">
+                <div class="section-header">
+                    <div class="section-number">6</div>
+                    <h3>Asynchronous Programming</h3>
+                </div>
+                <p>
+					One of the topics I tried to self-research was asynchronous programming with async and await. Honestly, it was a bit overwhelming and I’m still quite confused about how to use it perfectly. But from what I’ve gathered, it’s all about making the API more responsive. Instead of the whole app freezing while waiting for the database, async allows it to handle other tasks in the background. It’s a complex concept that I’m still trying to wrap my head around, but I’m determined to keep practicing it                
+				</p>
+                <p>
+					Trying to understand how Tasks and async methods flow was definitely a struggle. Based on my research, I found out that await is meant to keep the program from freezing so it can handle more work, but applying it in real life is much harder than it looks. It’s a huge adjustment from the usual way I code, and honestly, I’m still not 100% sure if I’m doing it right. But I’ve realized that learning this is important for making apps feel smoother and faster for the users          
+				</p>
+                <div class="highlight-box">
+                    <p>
+					"I realized that async isn't just about speed, but about making sure the app stays responsive. It’s a bit tricky to apply, but it taught me the importance of not letting the program freeze while it's busy."</p>
+                </div>
+            </article>
+
+            <article class="section-card" id="challenges">
+                <div class="section-header">
+                    <div class="section-number">7</div>
+                    <h3>Personal Challenges and Growth</h3>
+                </div>
+                <div class="challenges-box">
+                    <h4>Obstacles I Encountered</h4>
+                    <p>
+						My biggest challenge was actually coding what I learned in theory. It’s still very confusing for me, and I’ve spent hours frustrated just trying to figure out why a single line of code wasn't working. The error messages often make no sense at first, and honestly, everything still feels a bit messy. But even if it's a struggle, I'm trying my best to learn how to solve them.
+					</p>
+                    <p>
+						Dependency injection was another big headache. The idea of 'injecting' services into controllers felt so abstract and confusing. To be honest, I still don't fully get it and it’s still very messy in my head. But seeing it work in the code gave me a tiny bit of an idea of how things connect. I’m still far from mastering it, but I’m just taking it one step at a time even if it's confusing.                    </p>
+                </div>
+                <p>
+						Even though it was hard, I realized that all these struggles were actually helpful. They taught me to be more patient and to really read the documentation, even when it’s boring. I learned how to use debugging tools and how to search for help without panicking when I see an error. I finally understood that making mistakes is just part of the process—every error message I got was actually a lesson that helped me get better.
+
+						I’m also thankful for my AI collaborator for being there to guide me. Whenever the lessons felt too overwhelming or the terms were too "big" for me, it helped me break them down into simple words I could actually understand. It made the whole learning process a lot less scary.                
+						</p>
+            </article>
+        </div>
+
+        <!-- Divider -->
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-icon">✦</div>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- Conclusion Section -->
+        <section class="conclusion-section" id="conclusion">
+            <div class="section-header">
+                <div class="section-number">∞</div>
+                <h3>Conclusion: The Foundation Matters</h3>
+            </div>
+            <p>
+					I realized that backend development is really the heart of everything. No matter how beautiful a website looks on the outside, it won't work without a solid backend. It’s the one handling the data, the security, and all the logic that users don’t see. It’s like the engine of a car—invisible, but it’s what actually makes everything run.           
+			</p>
+            <div class="quote-box">
+                <p>
+					I learned that backend development is more than just writing code. It’s about understanding how the whole system talks to each other and how data flows from one part to another. It taught me that it’s not enough to just make it work you have to build it the right way so it stays secure and easy to fix later on.
+				</p>
+            </div>
+            <p>
+					Moving forward to the next term, I’m taking with me more than just the code I learned. I realized that being a developer isn't about memorizing every line of code. It’s about how you solve problems and being willing to learn even when things get confusing. This first part of the course was a real challenge, but it gave me a good start. I’m excited (and nervous!) to learn more and keep building on what I’ve started.           
+			</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-avatar">CQ</div>
+        <span class="name">Cherry Quiño</span>
+        <span class="course">BSIT 3rd Year • Bachelor of Science in Information Technology • IT ELECTIVE 3</span>
+        <div class="date">
+            <span>📝 Prelim Reflection</span>
+            <span>📆 February 2026</span>
+        </div>
+    </footer>
+</body>
+</html>
